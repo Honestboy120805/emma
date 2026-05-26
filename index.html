@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Fiche Professionnelle Livraison</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#f1f5f9;
+padding:15px;
+}
+
+.container{
+max-width:650px;
+margin:auto;
+background:white;
+padding:20px;
+border-radius:18px;
+box-shadow:0 6px 18px rgba(0,0,0,0.08);
+}
+
+h1{
+text-align:center;
+font-size:24px;
+color:#1e293b;
+margin-bottom:10px;
+}
+
+.description{
+text-align:center;
+font-size:14px;
+color:#64748b;
+margin-bottom:20px;
+}
+
+.warning{
+color:red;
+font-weight:bold;
+text-align:center;
+margin-bottom:20px;
+}
+
+fieldset{
+border:1px solid #dbe2ea;
+border-radius:12px;
+padding:15px;
+margin-bottom:18px;
+background:#fcfcfd;
+}
+
+legend{
+padding:0 8px;
+font-weight:bold;
+font-size:14px;
+color:#2563eb;
+}
+
+.form-group{
+margin-bottom:15px;
+}
+
+label{
+display:block;
+margin-bottom:6px;
+font-size:14px;
+font-weight:600;
+color:#334155;
+}
+
+input,
+textarea{
+width:100%;
+padding:12px;
+border:1px solid #cbd5e1;
+border-radius:10px;
+font-size:14px;
+}
+
+input:focus,
+textarea:focus{
+outline:none;
+border-color:#2563eb;
+background:#f8fbff;
+}
+
+textarea{
+resize:none;
+height:80px;
+}
+
+.radio-box{
+display:flex;
+align-items:center;
+padding:12px;
+border:1px solid #dbe2ea;
+border-radius:10px;
+margin-bottom:10px;
+background:white;
+cursor:pointer;
+}
+
+.radio-box input{
+width:18px;
+height:18px;
+margin-right:10px;
+}
+
+.error{
+border:2px solid red !important;
+background:#fff5f5;
+}
+
+button{
+width:100%;
+padding:15px;
+border:none;
+border-radius:12px;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.submit-btn{
+background:#22c55e;
+color:white;
+margin-top:15px;
+}
+
+.clear-btn{
+background:#ef4444;
+color:white;
+margin-top:10px;
+}
+
+.success-message{
+display:none;
+background:#dcfce7;
+color:#166534;
+padding:15px;
+border-radius:10px;
+margin-top:15px;
+text-align:center;
+font-weight:bold;
+}
+
+.footer{
+text-align:center;
+font-size:12px;
+color:#94a3b8;
+margin-top:20px;
+}
+
+/* SIGNATURE */
+
+#signaturePad{
+width:100%;
+height:220px;
+background:white;
+border:2px dashed #cbd5e1;
+border-radius:12px;
+touch-action:none;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Fiche de Commande & Livraison</h1>
+
+<div class="description">
+Veuillez remplir correctement toutes les informations avant validation.
+</div>
+
+<div class="warning">
+Veuillez envoyer la fiche via WhatsApp Business.
+</div>
+
+<form id="deliveryForm">
+
+<!-- CLIENT -->
+
+<fieldset>
+
+<legend>1. Informations du client</legend>
+
+<div class="form-group">
+<label>Nom et prénom</label>
+<input type="text" id="nom">
+</div>
+
+<div class="form-group">
+<label>Téléphone principal</label>
+<input type="tel" id="telephone">
+</div>
+
+<div class="form-group">
+<label>Deuxième numéro</label>
+<input type="tel" id="telephone2">
+</div>
+
+<div class="form-group">
+<label>Ville / Quartier</label>
+<input type="text" id="ville">
+</div>
+
+<div class="form-group">
+<label>Adresse précise</label>
+<input type="text" id="adresse">
+</div>
+
+<div class="form-group">
+<label>Point de repère</label>
+<input type="text" id="repere">
+</div>
+
+</fieldset>
+
+<!-- COMMANDE -->
+
+<fieldset>
+
+<legend>2. Informations de la commande</legend>
+
+<div class="form-group">
+<label>Date</label>
+<input type="date" id="date">
+</div>
+
+<div class="form-group">
+<label>Articles achetés</label>
+<input type="text" id="articles">
+</div>
+
+<div class="form-group">
+<label>Quantité</label>
+<input type="text" id="quantite">
+</div>
+
+<div class="form-group">
+<label>Taille / Couleur</label>
+<input type="text" id="taille">
+</div>
+
+<div class="form-group">
+<label>Montant total</label>
+<input type="text" id="montant">
+</div>
+
+</fieldset>
+
+<!-- LIVRAISON -->
+
+<fieldset>
+
+<legend>3. Informations de livraison</legend>
+
+<div class="form-group">
+<label>Nom du livreur</label>
+<input type="text" id="livreur">
+</div>
+
+<div class="form-group">
+<label>Téléphone du livreur</label>
+<input type="tel" id="telLivreur">
+</div>
+
+<div class="form-group">
+<label>Frais de livraison</label>
+<input type="text" id="frais">
+</div>
+
+</fieldset>
+
+<!-- PAIEMENT -->
+
+<fieldset>
+
+<legend>4. Choix de paiement</legend>
+
+<label class="radio-box">
+<input type="radio" name="paiement" value="Payée à la livraison">
+Payée à la livraison
+</label>
+
+<label class="radio-box">
+<input type="radio" name="paiement" value="Payée avant livraison">
+Payée avant livraison
+</label>
+
+<label class="radio-box">
+<input type="radio" name="paiement" value="Avancer la moitié, reste à la livraison">
+Avancer la moitié, reste à la livraison
+</label>
+
+</fieldset>
+
+<!-- MODE -->
+
+<fieldset>
+
+<legend>5. Mode de paiement</legend>
+
+<label class="radio-box">
+<input type="radio" name="mode" value="Orange Money">
+Orange Money
+</label>
+
+<label class="radio-box">
+<input type="radio" name="mode" value="Mobile Money">
+Mobile Money
+</label>
+
+<label class="radio-box">
+<input type="radio" name="mode" value="Carte bancaire">
+Carte bancaire
+</label>
+
+<label class="radio-box">
+<input type="radio" name="mode" value="Cash / Espèces">
+Cash / Espèces
+</label>
+
+</fieldset>
+
+<!-- OBSERVATION -->
+
+<fieldset>
+
+<legend>6. Observations</legend>
+
+<div class="form-group">
+<textarea id="observation"></textarea>
+</div>
+
+</fieldset>
+
+<!-- SIGNATURE -->
+
+<fieldset>
+
+<legend>7. Signature du client</legend>
+
+<div class="form-group">
+<label>Nom du signataire</label>
+<input type="text" id="signatureNom">
+</div>
+
+<div class="form-group">
+
+<label>Signature tactile</label>
+
+<canvas id="signaturePad"></canvas>
+
+<button
+type="button"
+class="clear-btn"
+id="clearSignature">
+
+Effacer la signature
+
+</button>
+
+</div>
+
+</fieldset>
+
+<button
+type="submit"
+class="submit-btn">
+
+Envoyer la fiche
+
+</button>
+
+<div
+class="success-message"
+id="successMessage">
+
+Fiche envoyée avec succès.
+
+</div>
+
+</form>
+
+<div class="footer">
+Application professionnelle de commande et livraison.
+</div>
+
+</div>
+
+<script>
+
+/* =========================
+SIGNATURE TACTILE
+========================= */
+
+const canvas = document.getElementById("signaturePad");
+const ctx = canvas.getContext("2d");
+
+function resizeCanvas(){
+
+    const ratio = window.devicePixelRatio || 1;
+
+    canvas.width = canvas.offsetWidth * ratio;
+    canvas.height = canvas.offsetHeight * ratio;
+
+    ctx.setTransform(ratio,0,0,ratio,0,0);
+
+}
+
+resizeCanvas();
+
+window.addEventListener("resize", resizeCanvas);
+
+let drawing = false;
+
+function getPosition(e){
+
+    const rect = canvas.getBoundingClientRect();
+
+    if(e.touches){
+
+        return{
+            x:e.touches[0].clientX - rect.left,
+            y:e.touches[0].clientY - rect.top
+        };
+
+    }
+
+    return{
+        x:e.clientX - rect.left,
+        y:e.clientY - rect.top
+    };
+
+}
+
+function startDraw(e){
+
+    drawing = true;
+
+    const pos = getPosition(e);
+
+    ctx.beginPath();
+    ctx.moveTo(pos.x, pos.y);
+
+    e.preventDefault();
+
+}
+
+function draw(e){
+
+    if(!drawing) return;
+
+    const pos = getPosition(e);
+
+    ctx.lineWidth = 2.5;
+    ctx.lineCap = "round";
+    ctx.strokeStyle = "#000";
+
+    ctx.lineTo(pos.x, pos.y);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(pos.x, pos.y);
+
+    e.preventDefault();
+
+}
+
+function stopDraw(){
+
+    drawing = false;
+    ctx.beginPath();
+
+}
+
+canvas.addEventListener("mousedown", startDraw);
+canvas.addEventListener("mousemove", draw);
+canvas.addEventListener("mouseup", stopDraw);
+canvas.addEventListener("mouseleave", stopDraw);
+
+canvas.addEventListener("touchstart", startDraw, {passive:false});
+canvas.addEventListener("touchmove", draw, {passive:false});
+canvas.addEventListener("touchend", stopDraw);
+
+document.getElementById("clearSignature")
+.addEventListener("click", ()=>{
+
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+});
+
+/* =========================
+ENVOI FORMULAIRE
+========================= */
+
+document.getElementById("deliveryForm")
+.addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    const required = [
+
+        "nom",
+        "telephone",
+        "ville",
+        "adresse",
+        "date",
+        "articles",
+        "quantite",
+        "montant",
+        "livreur",
+        "telLivreur",
+        "signatureNom"
+
+    ];
+
+    document.querySelectorAll("input, textarea")
+    .forEach(el=>{
+
+        el.classList.remove("error");
+
+    });
+
+    for(let id of required){
+
+        const field = document.getElementById(id);
+
+        if(field.value.trim() === ""){
+
+            field.classList.add("error");
+
+            alert("Veuillez remplir : " + id);
+
+            field.focus();
+
+            return;
+
+        }
+
+    }
+
+    /* Vérification paiement */
+
+    const paiement =
+    document.querySelector('input[name="paiement"]:checked');
+
+    if(!paiement){
+
+        alert("Veuillez choisir le paiement.");
+
+        return;
+
+    }
+
+    /* Vérification mode */
+
+    const mode =
+    document.querySelector('input[name="mode"]:checked');
+
+    if(!mode){
+
+        alert("Veuillez choisir le mode de paiement.");
+
+        return;
+
+    }
+
+    /* Vérification signature */
+
+    const signatureVide =
+    !ctx.getImageData(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    ).data.some(channel => channel !== 0);
+
+    if(signatureVide){
+
+        alert("Veuillez effectuer la signature.");
+
+        return;
+
+    }
+
+    /* =========================
+    RECUPERATION DONNEES
+    ========================= */
+
+    const nom = document.getElementById("nom").value;
+    const telephone = document.getElementById("telephone").value;
+    const telephone2 = document.getElementById("telephone2").value;
+    const ville = document.getElementById("ville").value;
+    const adresse = document.getElementById("adresse").value;
+    const repere = document.getElementById("repere").value;
+
+    const date = document.getElementById("date").value;
+    const articles = document.getElementById("articles").value;
+    const quantite = document.getElementById("quantite").value;
+    const taille = document.getElementById("taille").value;
+    const montant = document.getElementById("montant").value;
+
+    const livreur = document.getElementById("livreur").value;
+    const telLivreur = document.getElementById("telLivreur").value;
+    const frais = document.getElementById("frais").value;
+
+    const observation =
+    document.getElementById("observation").value;
+
+    const signatureNom =
+    document.getElementById("signatureNom").value;
+
+    /* =========================
+    MESSAGE WHATSAPP
+    ========================= */
+
+    const message =
+
+`📦 FICHE COMMANDE & LIVRAISON
+
+━━━━━━━━━━━━━━
+
+👤 CLIENT
+
+Nom : ${nom}
+
+Téléphone principal : ${telephone}
+
+Deuxième numéro : ${telephone2}
+
+Ville : ${ville}
+
+Adresse : ${adresse}
+
+Repère : ${repere}
+
+━━━━━━━━━━━━━━
+
+🛒 COMMANDE
+
+Date : ${date}
+
+Articles : ${articles}
+
+Quantité : ${quantite}
+
+Taille/Couleur : ${taille}
+
+Montant total : ${montant}
+
+━━━━━━━━━━━━━━
+
+🚚 LIVRAISON
+
+Livreur : ${livreur}
+
+Téléphone livreur : ${telLivreur}
+
+Frais livraison : ${frais}
+
+━━━━━━━━━━━━━━
+
+💳 PAIEMENT
+
+Choix paiement : ${paiement.value}
+
+Mode paiement : ${mode.value}
+
+━━━━━━━━━━━━━━
+
+📝 OBSERVATIONS
+
+${observation}
+
+━━━━━━━━━━━━━━
+
+✍️ SIGNATAIRE
+
+${signatureNom}
+
+✅ Signature tactile effectuée`;
+
+    /* =========================
+    LIEN WHATSAPP
+    ========================= */
+
+    const whatsappURL =
+    "https://api.whatsapp.com/send?phone=237683427131&text=" +
+    encodeURIComponent(message);
+
+    /* =========================
+    OUVERTURE WHATSAPP
+    ========================= */
+
+    window.open(whatsappURL, "_blank");
+
+    /* =========================
+    MESSAGE SUCCES
+    ========================= */
+
+    document.getElementById("successMessage")
+    .style.display = "block";
+
+    /* =========================
+    RESET FORMULAIRE
+    ========================= */
+
+    this.reset();
+
+    ctx.clearRect(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+
+});
+
+</script>
+
+</body>
+</html>
